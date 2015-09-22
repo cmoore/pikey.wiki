@@ -2,10 +2,14 @@ I'll use this to list some of the stuff I've done with pikey.
 
 First off, a couple of simple macros.
 
-``` common-lisp
-(defmacro+ps -> (&rest body)
-  `(chain ,@body))
+Probably one of the most useful so far that I've found.
 
-(defmacro+ps _ (function &rest body)
-  `(-> _ (,function ,@body)))
+``` common-lisp
+(defmacro+ps -> (name function &rest args)
+  `((@ ,name ,function) ,@args))
+```
+
+``` common-lisp
+(-> console log "Honk") ;; console.log("Honk");
+(-> console die) ;; console.die();
 ```
